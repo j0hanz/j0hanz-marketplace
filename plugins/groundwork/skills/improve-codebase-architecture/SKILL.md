@@ -10,7 +10,7 @@ Surface architectural friction, propose **deepening opportunities**: refactors t
 
 Command _informed_ by project domain model, built on shared design vocabulary:
 
-- Call Skill tool with `groundwork:codebase-design` for architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and principles (deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion. No drift into "component," "service," "API," "boundary."
+- Load skill `groundwork:codebase-design` ([SKILL.md](../codebase-design/SKILL.md)) for architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and principles (deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion. No drift into "component," "service," "API," "boundary."
 - Domain language in `GLOSSARY.md` names good seams. ADRs in `docs/adr/` record decisions this command must not re-litigate.
 
 ## Process
@@ -61,11 +61,11 @@ Do NOT propose interfaces yet. After file written, ask user: "Which of these wou
 
 ### 3. Grilling loop
 
-User picks candidate → call Skill tool with `groundwork:grilling` to walk decision tree together: constraints, dependencies, shape of deepened module, what sits behind seam, what tests survive.
+User picks candidate → load skill `groundwork:grilling` ([SKILL.md](../grilling/SKILL.md)) to walk decision tree together: constraints, dependencies, shape of deepened module, what sits behind seam, what tests survive.
 
-Side effects happen inline as decisions crystallize. Call Skill tool with `groundwork:domain-modeling` to keep domain model current:
+Side effects happen inline as decisions crystallize. Load skill `groundwork:domain-modeling` ([SKILL.md](../domain-modeling/SKILL.md)) to keep domain model current:
 
 - **Naming a deepened module after a concept not in `GLOSSARY.md`?** Add term to `GLOSSARY.md`. Create file lazily if missing.
 - **Sharpening a fuzzy term during the conversation?** Update `GLOSSARY.md` right there.
 - **User rejects the candidate with a load-bearing reason?** Offer ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Offer only when future explorer would actually need reason to avoid re-suggesting. Skip ephemeral reasons ("not worth it right now") and self-evident ones.
-- **Want to explore alternative interfaces for the deepened module?** Call Skill tool with `groundwork:codebase-design`, use its design-it-twice parallel sub-agent pattern.
+- **Want to explore alternative interfaces for the deepened module?** Load skill `groundwork:codebase-design`, use its design-it-twice parallel sub-agent pattern ([DESIGN-IT-TWICE.md](../codebase-design/DESIGN-IT-TWICE.md)).

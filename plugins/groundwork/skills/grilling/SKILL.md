@@ -27,7 +27,7 @@ In markdown, word each question so "yes" accepts recommended answer. Bare "yes" 
 
 Each answered round reshapes tree: settled decisions push frontier outward, unblock dependent questions. Recompute frontier, ask next round. Question depending on another still-open question in this round belongs to _later_ round, not this one.
 
-Finding _facts_ is your job, never user's: don't ask user for anything you could look up. Quick fact (one file, one search, one command)? Look it up yourself. Longer reading (docs, several sources, unfamiliar code)? Call Skill tool with `groundwork:research` so it reads in background. Don't block: running research = unsettled prerequisite, so only questions downstream of it wait for its report; ask rest of frontier now. _Decisions_ are user's: put each to them, wait.
+Finding _facts_ is your job, never user's: don't ask user for anything you could look up. Quick fact (one file, one search, one command)? Look it up yourself. Longer reading (docs, several sources, unfamiliar code)? Load skill `groundwork:research` ([SKILL.md](../research/SKILL.md)) so it reads in background. Don't block: running research = unsettled prerequisite, so only questions downstream of it wait for its report; ask rest of frontier now. _Decisions_ are user's: put each to them, wait.
 
 Decision user can't settle on paper (state model must be felt, layout must be seen)? Offer to answer it with `groundwork:prototype`, then resume tree with verdict.
 

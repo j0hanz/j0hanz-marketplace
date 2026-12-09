@@ -15,6 +15,6 @@ Its job:
 
 Findings that surface a term or contradict a recorded decision route into the domain model:
 
-- New or sharpened term? Call Skill tool with `groundwork:domain-modeling`: update `GLOSSARY.md`.
+- New or sharpened term? Load skill `groundwork:domain-modeling` ([SKILL.md](../domain-modeling/SKILL.md)): update `GLOSSARY.md`.
 - Finding contradicts an ADR in `docs/adr/`? Say so in the report; maintainer decides whether to reopen. Don't quietly re-litigate a recorded decision.
 - Label findings with `GLOSSARY.md` terms where project has one.

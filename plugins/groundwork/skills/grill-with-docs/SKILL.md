@@ -4,4 +4,4 @@ description: A relentless interview to sharpen a plan or design, which also crea
 disable-model-invocation: true
 ---
 
-Call Skill tool twice: `groundwork:grilling`, `groundwork:domain-modeling`.
+Load two skills, follow both at once: `groundwork:grilling` ([SKILL.md](../grilling/SKILL.md)), `groundwork:domain-modeling` ([SKILL.md](../domain-modeling/SKILL.md)).
