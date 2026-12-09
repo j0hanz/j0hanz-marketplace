@@ -1,4 +1,5 @@
 import Accordion from '@mui/material/Accordion';
+import Box from '@mui/material/Box';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import List from '@mui/material/List';
@@ -12,7 +13,7 @@ import { type ReactNode, useState } from 'react';
 import { ExpandMoreIcon } from '../icons';
 import { capabilities, summary, totals as totalsFor } from '../capability';
 import { countLabel, type Plugin } from '../site';
-import { codeSx, lit, tag } from '../theme/tokens';
+import { codeSx, lit, srOnly, tag } from '../theme/tokens';
 import { CountChips } from './CountChips';
 import { RevealOnEnter } from './RevealOnEnter';
 import { Section } from './Section';
@@ -56,6 +57,14 @@ export function SkillIndex({ visible, searching }: { visible: Plugin[]; searchin
   // A plugin that ships only hooks has nothing to list, and its row would open on nothing.
   const listed = visible.filter((plugin) => summary(plugin) !== '');
   const firstPluginName = listed[0]?.name;
+  // Named rather than dropped in silence, so a plugin showing in the grid above is
+  // never reported as filtered out here.
+  const unlisted = visible
+    .filter((plugin) => summary(plugin) === '')
+    .map((plugin) => plugin.displayName);
+  const note =
+    unlisted.length > 0 &&
+    `${new Intl.ListFormat('en').format(unlisted)} ${unlisted.length === 1 ? 'ships' : 'ship'} no skills, agents or MCP servers to list.`;
   // The visitor's own open and close choices, dropped when a search starts or ends
   // so every row follows the new default. Controlled rather than re-keyed: a
   // remount loses the row's reveal state and repaints it hidden.
@@ -72,13 +81,10 @@ export function SkillIndex({ visible, searching }: { visible: Plugin[]; searchin
     <Section
       id="skills"
       title="Capabilities"
-      count={{
-        total: totals.reduce((n, { total }) => n + total, 0),
-        label: totals
-          .filter(({ total }) => total > 0)
-          .map(({ label, total }) => countLabel(total, label))
-          .join(', '),
-      }}
+      count={totals
+        .filter(({ total }) => total > 0)
+        .map(({ label, total }) => countLabel(total, label))
+        .join(', ')}
     >
       {listed.length === 0 ? (
         <Typography
@@ -86,83 +92,95 @@ export function SkillIndex({ visible, searching }: { visible: Plugin[]; searchin
           color="textSecondary"
           sx={{ py: 6, px: 3, bgcolor: 'background.paper' }}
         >
-          Nothing to list while the plugins above are filtered out.
+          {note || 'Nothing to list while the plugins above are filtered out.'}
         </Typography>
       ) : (
-        <RevealOnEnter>
-          {listed.map((plugin) => {
-            const openByDefault = searching
-              ? plugin.name === firstPluginName
-              : isDesktop && plugin.name === firstPluginName;
-            return (
-              <Accordion
-                key={plugin.name}
-                expanded={opened[plugin.name] ?? openByDefault}
-                onChange={(_, open) => setOpened((prev) => ({ ...prev, [plugin.name]: open }))}
-                disableGutters
-                square
-                elevation={0}
-                data-reveal
-                sx={{
-                  bgcolor: 'background.paper',
-                  mb: 0.5,
-                  '&::before': { display: 'none' },
-                  '&.Mui-expanded': { boxShadow: lit('left') },
-                }}
-              >
-                <AccordionSummary
-                  expandIcon={<ExpandMoreIcon />}
-                  aria-label={`${plugin.displayName}: ${summary(plugin)}`}
+        <>
+          <RevealOnEnter>
+            {listed.map((plugin) => {
+              const openByDefault = searching
+                ? plugin.name === firstPluginName
+                : isDesktop && plugin.name === firstPluginName;
+              return (
+                <Accordion
+                  key={plugin.name}
+                  expanded={opened[plugin.name] ?? openByDefault}
+                  onChange={(_, open) => setOpened((prev) => ({ ...prev, [plugin.name]: open }))}
+                  disableGutters
+                  square
+                  elevation={0}
+                  data-reveal
                   sx={{
-                    px: { xs: 1.5, sm: 2 },
-                    '& .MuiAccordionSummary-content': { flexWrap: 'wrap', gap: 1, minWidth: 0 },
+                    bgcolor: 'background.paper',
+                    mb: 0.5,
+                    '&::before': { display: 'none' },
+                    '&.Mui-expanded': { boxShadow: lit('left') },
                   }}
                 >
-                  <Typography
-                    component="span"
-                    variant="h6"
-                    sx={{ flexGrow: 1, minWidth: 0, fontSize: '1rem', overflowWrap: 'anywhere' }}
+                  <AccordionSummary
+                    expandIcon={<ExpandMoreIcon />}
+                    aria-label={`${plugin.displayName}: ${summary(plugin)}`}
+                    sx={{
+                      px: { xs: 1.5, sm: 2 },
+                      '& .MuiAccordionSummary-content': { flexWrap: 'wrap', gap: 1, minWidth: 0 },
+                    }}
                   >
-                    {plugin.displayName}
-                  </Typography>
-                  <Stack
-                    direction="row"
-                    spacing={1}
-                    useFlexGap
-                    aria-hidden
-                    sx={{ mr: 2, maxWidth: 1, flexWrap: 'wrap', alignSelf: 'center' }}
-                  >
-                    <CountChips plugin={plugin} />
-                  </Stack>
-                </AccordionSummary>
-                <AccordionDetails sx={{ px: { xs: 1.5, sm: 2 }, pt: 0 }}>
-                  <List disablePadding>
-                    {capabilities(plugin).flatMap(({ kind, entries }) =>
-                      entries.map((entry) => (
-                        <Entry key={`${kind}:${entry.name}`} description={entry.description}>
-                          {entry.note === 'model-loaded' && (
-                            <Tooltip title={MODEL_LOADED}>
-                              <Tag aria-label={`model-loaded. ${MODEL_LOADED}`}>model-loaded</Tag>
-                            </Tooltip>
-                          )}
-                          <Typography component="code" variant="body2" sx={codeSx}>
-                            {entry.name}
-                          </Typography>
-                          {entry.hint && (
-                            <Tag component="code" sx={codeSx}>
-                              {entry.hint}
-                            </Tag>
-                          )}
-                          {entry.tag && <Tag>{entry.tag}</Tag>}
-                        </Entry>
-                      )),
-                    )}
-                  </List>
-                </AccordionDetails>
-              </Accordion>
-            );
-          })}
-        </RevealOnEnter>
+                    <Typography
+                      component="span"
+                      variant="h6"
+                      sx={{ flexGrow: 1, minWidth: 0, fontSize: '1rem', overflowWrap: 'anywhere' }}
+                    >
+                      {plugin.displayName}
+                    </Typography>
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      useFlexGap
+                      aria-hidden
+                      sx={{ mr: 2, maxWidth: 1, flexWrap: 'wrap', alignSelf: 'center' }}
+                    >
+                      <CountChips plugin={plugin} />
+                    </Stack>
+                  </AccordionSummary>
+                  <AccordionDetails sx={{ px: { xs: 1.5, sm: 2 }, pt: 0 }}>
+                    <List disablePadding>
+                      {capabilities(plugin).flatMap(({ kind, entries }) =>
+                        entries.map((entry) => (
+                          <Entry key={`${kind}:${entry.name}`} description={entry.description}>
+                            {entry.note === 'model-loaded' && (
+                              <Tooltip title={MODEL_LOADED}>
+                                <Tag tabIndex={0}>
+                                  model-loaded
+                                  <Box component="span" sx={srOnly}>
+                                    . {MODEL_LOADED}
+                                  </Box>
+                                </Tag>
+                              </Tooltip>
+                            )}
+                            <Typography component="code" variant="body2" sx={codeSx}>
+                              {entry.name}
+                            </Typography>
+                            {entry.hint && (
+                              <Tag component="code" sx={codeSx}>
+                                {entry.hint}
+                              </Tag>
+                            )}
+                            {entry.tag && <Tag>{entry.tag}</Tag>}
+                          </Entry>
+                        )),
+                      )}
+                    </List>
+                  </AccordionDetails>
+                </Accordion>
+              );
+            })}
+          </RevealOnEnter>
+          {note && (
+            <Typography variant="body2" color="textSecondary" sx={{ mt: 2 }}>
+              {note}
+            </Typography>
+          )}
+        </>
       )}
     </Section>
   );

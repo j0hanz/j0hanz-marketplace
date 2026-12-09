@@ -18,7 +18,7 @@ import Box from '@mui/material/Box';
 import { CloseIcon, ExternalIcon, InfoIcon, NoResultsIcon, SearchIcon } from '../icons';
 import { commandFor } from '../catalog';
 import { ALL, type CatalogFilter } from '../hooks/useCatalogFilter';
-import { type ClientId, countLabel, external, externalLabel, type Plugin } from '../site';
+import { type ClientId, countLabel, external, externalLabel, type Plugin, site } from '../site';
 import { accent, drawable, segmented, srOnly, tag } from '../theme/tokens';
 import { ClientPicker } from './ClientPicker';
 import { Command } from './Command';
@@ -87,11 +87,20 @@ function PluginCard({ plugin, client }: { plugin: Plugin; client: ClientId }) {
           <CountChips plugin={plugin} />
           {plugin.hookEvents.length > 0 && (
             <Tooltip title={hooks}>
+              {/* Focusable so the tooltip opens from the keyboard. The names ride in
+                  the text: a role-less div drops its aria-label. */}
               <Chip
                 size="small"
+                tabIndex={0}
                 icon={<InfoIcon />}
-                label={countLabel(plugin.hookEvents.length, 'hook')}
-                aria-label={`${countLabel(plugin.hookEvents.length, 'hook')}: ${hooks}`}
+                label={
+                  <>
+                    {countLabel(plugin.hookEvents.length, 'hook')}
+                    <Box component="span" sx={srOnly}>
+                      : {hooks}
+                    </Box>
+                  </>
+                }
               />
             </Tooltip>
           )}
@@ -125,11 +134,18 @@ export function Catalog({
   };
 
   return (
-    <Section
-      id="plugins"
-      title="Plugins"
-      count={{ total: visible.length, label: countLabel(visible.length, 'plugin') }}
-    >
+    <Section id="plugins" title="Plugins" count={countLabel(visible.length, 'plugin')}>
+      {/* A card's command fails until the marketplace is added; Antigravity
+          installs from the folder and has no such step. */}
+      {site.add[client] && (
+        <Typography variant="body2" color="textSecondary" sx={{ mb: 2 }}>
+          Each command below needs the marketplace added once.{' '}
+          <Link href="#top" color="text.primary">
+            Add it at the top
+          </Link>
+          .
+        </Typography>
+      )}
       <Stack
         direction={{ xs: 'column', md: 'row' }}
         spacing={2}

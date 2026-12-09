@@ -3,7 +3,7 @@ import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import { capabilities } from '../capability';
 import { commandFor } from '../catalog';
-import { brand, codeSx, ground, ink } from '../theme/tokens';
+import { brand, codeSx, ground, ink, paper } from '../theme/tokens';
 import { countLabel, site, type ClientId, type Plugin } from '../site';
 import { RevealOnEnter } from './RevealOnEnter';
 import { Section } from './Section';
@@ -21,7 +21,16 @@ function Pane({ plugin, command }: { plugin: Plugin; command: string }) {
   return (
     <Box
       data-reveal
-      sx={{ bgcolor: ground.dark, color: ink.dark, p: 3, height: 1, minHeight: 240, ...codeSx }}
+      sx={{
+        bgcolor: ground.dark,
+        color: ink.dark,
+        p: 3,
+        height: 1,
+        minHeight: 240,
+        ...codeSx,
+        // The dark page ground is this same colour, so the pane takes the card surface there.
+        '.dark &': { bgcolor: paper.dark },
+      }}
     >
       <Typography component="p" sx={{ color: brand.dark, fontSize: 16, fontWeight: 700, mb: 2 }}>
         {plugin.displayName} · {counts}

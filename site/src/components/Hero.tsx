@@ -85,7 +85,7 @@ export function Hero({
                     component="p"
                     sx={{ ...tag, mb: 1 }}
                   >
-                    Add the marketplace
+                    Add the marketplace to {clientName(client)}
                   </Typography>
                   <Command value={add} />
                 </>

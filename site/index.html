@@ -35,6 +35,7 @@
       :root.light {
         /* Scheme-independent, declared here because bare :root always matches. */
         --paint-mono: %MONO%;
+        --paint-sans: %SANS%;
         --paint-ground: #%GROUND_LIGHT%;
         --paint-paper: #%PAPER_LIGHT%;
         --paint-ink: #%INK_LIGHT%;
@@ -95,13 +96,13 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        font: 700 1rem/1.6 var(--paint-mono);
-        letter-spacing: 0.05em;
+        /* Nav's h6, so the title does not change face when React mounts. */
+        font: 700 1rem/1.6 var(--paint-sans);
       }
       .shell svg {
         flex: none;
-        width: 20px;
-        height: 20px;
+        width: 24px;
+        height: 24px;
         fill: currentColor;
       }
       .shell rect {

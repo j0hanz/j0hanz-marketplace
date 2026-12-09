@@ -3,7 +3,7 @@ import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { ReactNode } from 'react';
-import { drawable, srOnly } from '../theme/tokens';
+import { drawable } from '../theme/tokens';
 import { RevealOnEnter } from './RevealOnEnter';
 
 export function Section({
@@ -14,7 +14,8 @@ export function Section({
 }: {
   id: string;
   title: string;
-  count?: { total: number; label: string };
+  /** What the section holds, in words: "14 plugins", not a bare 14. */
+  count?: string;
   children: ReactNode;
 }) {
   return (
@@ -42,12 +43,11 @@ export function Section({
             {title}
           </Typography>
           {count && (
-            <Box component="span" sx={{ color: 'text.secondary', fontSize: '1rem' }}>
-              {/* A role-less span drops its aria-label, so the label is text. */}
-              <span aria-hidden>{count.total}</span>
-              <Box component="span" sx={srOnly}>
-                {count.label}
-              </Box>
+            <Box
+              component="span"
+              sx={{ color: 'text.secondary', fontSize: '1rem', textAlign: 'end' }}
+            >
+              {count}
             </Box>
           )}
         </Stack>

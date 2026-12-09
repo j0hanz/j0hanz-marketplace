@@ -107,7 +107,6 @@ export function Nav() {
             component="a"
             href="#top"
             sx={{
-              flexGrow: 1,
               display: 'flex',
               alignItems: 'center',
               gap: 1,
@@ -120,6 +119,8 @@ export function Nav() {
             <MarkIcon />
             {site.name}
           </Typography>
+          {/* The gap is a spacer, not the home link, so a stray click in it goes nowhere. */}
+          <Box sx={{ flexGrow: 1 }} />
           <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             {/* The section links are the navigation landmark: inline from md up,
                 in the menu below it. One shows per breakpoint, so the menu keeps

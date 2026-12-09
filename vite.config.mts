@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import babel from '@rolldown/plugin-babel';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite';
-import { brand, ground, ink, mono, paper, steel } from './site/src/theme/tokens.ts';
+import { brand, ground, ink, mono, paper, sans, steel } from './site/src/theme/tokens.ts';
 import type { Site } from './site/src/site.ts';
 
 const DATA = new URL('./site/src/data/marketplace.json', import.meta.url);
@@ -76,7 +76,7 @@ const siteMeta = (): Plugin => ({
       .replaceAll('%TITLE%', site.name)
       .replaceAll('%DESCRIPTION%', site.description)
       .replaceAll('%REPO%', site.repo);
-    for (const [token, value] of Object.entries({ ...paint, '%MONO%': mono }))
+    for (const [token, value] of Object.entries({ ...paint, '%MONO%': mono, '%SANS%': sans }))
       out = out.replaceAll(token, value);
     if (ctx.bundle) {
       const inline = out.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? '';
