@@ -4,7 +4,7 @@ Architectural review = one HTML file in OS temp dir, self-contained except pinne
 
 ## Direction
 
-Glossary already geological: **depth**, **seam**, **layer**, **leak**. Report uses tonal surfaces and structural left/top bars instead of box-border grids so diagrams carry the visual weight. Each module in a **core sample** renders as two proportional bands: a solid blue interface cap over a tonal implementation body, so a shallow module reads as a top-heavy stubby core and a deep one as a tall column under a thin cap.
+Glossary already geological: **depth**, **seam**, **leak**. Report uses tonal surfaces and structural left/top bars instead of box-border grids so diagrams carry the visual weight. Each module in a **core sample** renders as two proportional bands: a solid blue interface cap over a tonal implementation body, so a shallow module reads as a top-heavy stubby core and a deep one as a tall column under a thin cap.
 
 Blue = interface and target deepened state. Red = leak. Deep tonal fill + heavy bar = deep module. Dashed stroke = seam or absorbed internal call. Dark mode follows reader's system setting.
 
@@ -224,9 +224,7 @@ Box contains boxes it calls. Each box opens with module name. Before: mark leaki
 
 Plain English, concise, but architectural nouns and verbs come straight from `groundwork:codebase-design` skill. Concision no excuse to drift.
 
-**Use exactly:** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
-
-**Never substitute:** component, service, unit (for module) · API, signature (for interface) · boundary (for seam) · layer, wrapper (for module, when you mean module).
+**Use exactly:** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality, leak.
 
 **Phrasings that fit the style:**
 

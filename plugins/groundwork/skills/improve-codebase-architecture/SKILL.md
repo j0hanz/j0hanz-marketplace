@@ -10,21 +10,21 @@ Surface architectural friction, propose **deepening opportunities**: refactors t
 
 Command _informed_ by project domain model, built on shared design vocabulary:
 
-- Load skill `groundwork:codebase-design` ([SKILL.md](../codebase-design/SKILL.md)) for architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and principles (deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion. No drift into "component," "service," "API," "boundary."
+- Load skill `groundwork:codebase-design` ([SKILL.md](../codebase-design/SKILL.md)) for architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and principles (deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion.
 - Domain language in `GLOSSARY.md` names good seams. ADRs in `docs/adr/` record decisions this command must not re-litigate.
 
 ## Process
 
 ### 1. Explore
 
-**Scope before scan: YAGNI.** Deepening module pays off by easing future changes, so weight recently changed parts extra. Decide _where_ to look before looking:
+**Scope before scan.** Deepening module pays off by easing future changes, so weight recently changed parts extra. Decide _where_ to look before looking:
 
 - User named direction (module, subsystem, pain point)? Take it, skip inference below.
-- Else walk back good stretch of commit history (`git log --oneline`) to find hot spots: files/areas that keep coming up. Let those paths pull attention first. Changes scattered, no clear hot spot? Widen net.
+- Else list files touched by last 100 commits (`git log -n 100 --name-only --format=`): files that keep coming up = **hot spots**. Let those paths pull attention first. Changes scattered, no clear hot spot? Widen net to whole repo.
 
 Read domain glossary (`GLOSSARY.md`) and any ADRs in touched area first.
 
-Then spawn sub-agent to walk codebase. No rigid heuristics; explore organically, note where friction felt:
+Then spawn sub-agent to walk every hot-spot path (or named direction). No rigid heuristics; explore organically, note where friction felt:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow**, interface nearly as complex as implementation?
@@ -34,28 +34,15 @@ Then spawn sub-agent to walk codebase. No rigid heuristics; explore organically,
 
 Apply **deletion test** to suspected shallow things: would deleting concentrate complexity, or just move it? "Yes, concentrates" = wanted signal.
 
+Sub-agent returns one entry per candidate: files, friction in one sentence, deletion-test result, dependency category ([DEEPENING.md](../codebase-design/DEEPENING.md)). Keep candidates whose deletion test concentrates complexity. Explore done when every hot-spot path walked and each kept candidate carries all four fields.
+
 ### 2. Present candidates as an HTML report
 
-Write self-contained HTML file to OS temp dir so nothing lands in repo. Resolve temp dir from `$TMPDIR`, fallback `/tmp` (or `%TEMP%` on Windows), write to `<tmpdir>/architecture-review-<timestamp>.html` so each run gets fresh file. Open for user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows), tell them absolute path.
-
-Report starts as copy of [report.html](report.html): fixed stylesheet setting look, plus **Mermaid** pinned from CDN for diagrams where graph, flow or sequence shows structure. Write only body. Mix Mermaid with scaffold's hand-built visuals: Mermaid when relationships graph-shaped (call graphs, dependencies, sequences); core samples, cross-sections or collapse boxes when point is depth. Each candidate gets **before/after visualisation**. Be visual.
-
-Per candidate, render card with:
-
-- **Files**: files/modules involved
-- **Problem**: why current architecture causes friction
-- **Solution**: plain English description of change
-- **Benefits**: in terms of locality and leverage, plus how tests improve
-- **Before / After diagram**: side-by-side, custom-drawn, showing shallowness and deepening
-- **Recommendation strength**: one of `Strong`, `Worth exploring`, `Speculative`, rendered as badge
-
-Open report with **Top recommendation** in title block: which candidate to tackle first and why.
+Build report per [HTML-REPORT.md](HTML-REPORT.md): copy of [report.html](report.html) in OS temp dir, so nothing lands in repo; one card per kept candidate, top recommendation first. Open it for user, give absolute path.
 
 **Use GLOSSARY.md vocabulary for the domain, and the `groundwork:codebase-design` vocabulary for the architecture.** If `GLOSSARY.md` defines "Order," say "the Order intake module," not "the FooBarHandler," not "the Order service."
 
 **ADR conflicts**: candidate contradicts existing ADR? Surface only when friction real enough to warrant revisiting ADR. Mark clearly in card (e.g. warning callout: _"contradicts ADR-0007, but worth reopening because…"_). Don't list every theoretical refactor ADR forbids.
-
-See [HTML-REPORT.md](HTML-REPORT.md) for filling template, markup vocabulary, diagram patterns.
 
 Do NOT propose interfaces yet. After file written, ask user: "Which of these would you like to explore?"
 
@@ -65,7 +52,7 @@ User picks candidate → load skill `groundwork:grilling` ([SKILL.md](../grillin
 
 Side effects happen inline as decisions crystallize. Load skill `groundwork:domain-modeling` ([SKILL.md](../domain-modeling/SKILL.md)) to keep domain model current:
 
-- **Naming a deepened module after a concept not in `GLOSSARY.md`?** Add term to `GLOSSARY.md`. Create file lazily if missing.
+- **Naming a deepened module after a concept not in `GLOSSARY.md`?** Add term to `GLOSSARY.md`.
 - **Sharpening a fuzzy term during the conversation?** Update `GLOSSARY.md` right there.
 - **User rejects the candidate with a load-bearing reason?** Offer ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Offer only when future explorer would actually need reason to avoid re-suggesting. Skip ephemeral reasons ("not worth it right now") and self-evident ones.
 - **Want to explore alternative interfaces for the deepened module?** Load skill `groundwork:codebase-design`, use its design-it-twice parallel sub-agent pattern ([DESIGN-IT-TWICE.md](../codebase-design/DESIGN-IT-TWICE.md)).
