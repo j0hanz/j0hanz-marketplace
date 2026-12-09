@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Use when the user wants a plan, decision, or idea stress-tested, asks to be grilled or interviewed about it, or uses any 'grill' trigger phrase.
+description: Use when the user wants a plan, decision, or idea stress-tested, or asks to be grilled or interviewed about it.
 ---
 
 Interview user relentlessly until shared understanding. Map as **design tree**: every decision branches into decisions hanging off it.
