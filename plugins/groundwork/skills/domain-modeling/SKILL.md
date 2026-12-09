@@ -37,6 +37,8 @@ If `GLOSSARY-MAP.md` exists at root, repo has multiple contexts. Map points to w
 │       └── docs/adr/
 ```
 
+Multiple contexts → infer which one current topic relates to. Unclear → ask.
+
 Create files lazily: only when something to write. No `GLOSSARY.md`? Create when first term resolved. No `docs/adr/`? Create when first ADR needed.
 
 ## During the session
@@ -71,4 +73,4 @@ Only offer ADR when all three true:
 2. **Surprising without context**: future reader will wonder "why did they do it this way?"
 3. **The result of a real trade-off**: genuine alternatives existed, picked one for specific reasons
 
-Any of three missing → skip ADR. Use format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+Any of three missing → skip ADR. Format and examples of what qualifies: [ADR-FORMAT.md](./ADR-FORMAT.md).

@@ -29,11 +29,9 @@ _Avoid_: Client, buyer, account
 - **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if project uses them heavily. Before adding term, ask: concept unique to this context, or general programming concept? Only former belongs.
 - **Group terms under subheadings** when natural clusters emerge. All terms in one cohesive area → flat list fine.
 
-## Single vs multi-context repos
+## GLOSSARY-MAP.md
 
-**Single context (most repos):** One `GLOSSARY.md` at repo root.
-
-**Multiple contexts:** `GLOSSARY-MAP.md` at repo root lists contexts, where they live, how they relate:
+Multi-context repos: `GLOSSARY-MAP.md` at repo root lists contexts, where they live, how they relate:
 
 ```md
 # Glossary Map
@@ -50,11 +48,3 @@ _Avoid_: Client, buyer, account
 - **Fulfillment → Billing**: Fulfillment emits `ShipmentDispatched` events; Billing consumes them to generate invoices
 - **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
 ```
-
-Skill infers which structure applies:
-
-- `GLOSSARY-MAP.md` exists → read it to find contexts
-- Only root `GLOSSARY.md` exists → single context
-- Neither exists → create root `GLOSSARY.md` lazily when first term resolved
-
-Multiple contexts → infer which one current topic relates to. Unclear → ask.
