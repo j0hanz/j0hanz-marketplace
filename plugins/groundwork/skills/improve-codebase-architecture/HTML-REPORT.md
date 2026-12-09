@@ -233,6 +233,6 @@ Plain English, concise, but architectural nouns and verbs come straight from `gr
 - "Deepen: one interface, one place to test."
 - "Two adapters justify the seam: HTTP in prod, in-memory in tests."
 
-**Wins bullets** name gain in glossary terms: _"locality: bugs concentrate in one module"_, _"leverage: one interface, N call sites"_, _"interface shrinks; implementation absorbs the wrappers"_. Don't write _"easier to maintain"_ or _"cleaner code"_: not in glossary, don't earn place.
+**Wins bullets** name gain in glossary terms: _"locality: bugs concentrate in one module"_, _"leverage: one interface, N call sites"_, _"interface shrinks; implementation absorbs the shallow modules"_. Don't write _"easier to maintain"_ or _"cleaner code"_: not in glossary, don't earn place.
 
 No hedging, no throat-clearing, no "it's worth noting that…". Sentence could be bullet → make bullet. Bullet could be cut → cut. Term not in `groundwork:codebase-design` glossary → reach for one that is before inventing new.

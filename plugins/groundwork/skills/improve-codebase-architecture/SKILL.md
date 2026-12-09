@@ -24,7 +24,7 @@ Command _informed_ by project domain model, built on shared design vocabulary:
 
 Read domain glossary (`GLOSSARY.md`) and any ADRs in touched area first.
 
-Then spawn sub-agent to walk every hot-spot path (or named direction). No rigid heuristics; explore organically, note where friction felt:
+Then spawn sub-agent to walk every path in scope: hot spots, named direction, or whole repo when net widened. No rigid heuristics; explore organically, note where friction felt:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow**, interface nearly as complex as implementation?
@@ -34,7 +34,7 @@ Then spawn sub-agent to walk every hot-spot path (or named direction). No rigid 
 
 Apply **deletion test** to suspected shallow things: would deleting concentrate complexity, or just move it? "Yes, concentrates" = wanted signal.
 
-Sub-agent returns one entry per candidate: files, friction in one sentence, deletion-test result, dependency category ([DEEPENING.md](../codebase-design/DEEPENING.md)). Keep candidates whose deletion test concentrates complexity. Explore done when every hot-spot path walked and each kept candidate carries all four fields.
+Sub-agent returns one entry per candidate: files, friction in one sentence, deletion-test result, dependency category ([DEEPENING.md](../codebase-design/DEEPENING.md)). Keep candidates whose deletion test concentrates complexity. Explore done when every path in scope walked and each kept candidate carries all four fields.
 
 ### 2. Present candidates as an HTML report
 
