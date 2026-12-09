@@ -5,11 +5,13 @@ description: Use when the user wants a topic researched against primary sources,
 
 Spin up **background agent** for research, so you keep working while it reads.
 
-Its job:
+Brief it with: question, what is already known, decision it unblocks, where to write. Its job:
 
 1. Investigate question against **primary sources** (official docs, source code, specs, first-party APIs), not secondary write-up. Trace every claim to source that owns it.
-2. Write findings to single Markdown file, cite each claim's source.
-3. Save where repo already keeps such notes; match existing convention. If none, put somewhere sensible, say where.
+2. Write findings to single Markdown file, cite each claim's source. Claim with no primary source → mark `unresolved`.
+3. Save where repo already keeps such notes; match existing convention. None? Save to OS temp dir. Say where.
+
+Research done when every part of question has cited primary-source answer or `unresolved` mark.
 
 ## After the report lands
 
