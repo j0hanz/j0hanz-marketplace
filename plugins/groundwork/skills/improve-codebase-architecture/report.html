@@ -17,7 +17,8 @@
         --text: #141a17;
         --text-muted: #526059;
         --border: #cbd4cf;
-        --border-strong: #7c8c84;
+        --border-strong: #6f7f77; /* 3:1 on every surface: key swatches and seams carry meaning */
+        --scroll-shadow: rgb(20 26 23 / 0.2);
         --accent: #1d4ed8; /* interface, links, focus, primary recommendation */
         --accent-soft: #dbeafe;
         --leak: #b91c1c;
@@ -36,7 +37,8 @@
         --radius-lg: 10px;
         --heavy: 3px;
       }
-      @media (prefers-color-scheme: dark) {
+      /* screen only: print stays on the light palette */
+      @media screen and (prefers-color-scheme: dark) {
         :root {
           --surface-page: #0f1412;
           --surface-raised: #171f1c;
@@ -52,6 +54,17 @@
           --leak-soft: #3b1219;
           --caution: #fbbf24;
           --caution-soft: #2e210b;
+          --scroll-shadow: rgb(0 0 0 / 0.6);
+        }
+      }
+      /* Core samples and band fills are backgrounds; keep them on paper */
+      @media print {
+        :root {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        figure {
+          break-inside: avoid;
         }
       }
 
@@ -278,16 +291,18 @@
         align-items: stretch;
       }
       figure > section {
+        --pane: var(--surface-page);
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto 1fr;
         gap: var(--space-s);
         padding: var(--space-m);
-        background: var(--surface-page);
+        background: var(--pane);
         border-radius: var(--radius);
         overflow-x: auto;
       }
       figure > section:nth-of-type(2) {
-        background: var(--surface-sunken);
+        --pane: var(--surface-sunken);
       }
       figure > section:nth-of-type(2) > h3 {
         color: var(--accent);
@@ -305,11 +320,23 @@
         }
       }
 
-      /* Mermaid: draws at natural size; wide diagrams scroll cleanly inside the pane */
+      /* Mermaid: draws at natural size; a wide diagram scrolls, with an edge shadow on the side that hides more */
       pre.mermaid {
         display: grid;
         place-items: safe center;
+        overflow-x: auto;
         color: var(--text-muted);
+        background:
+          linear-gradient(to right, var(--pane) 40%, transparent) left / 1.5rem 100% no-repeat local,
+          linear-gradient(to left, var(--pane) 40%, transparent) right / 1.5rem 100% no-repeat local,
+          radial-gradient(farthest-side at 0 50%, var(--scroll-shadow), transparent) left / 0.75rem
+            100% no-repeat,
+          radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent) right /
+            0.75rem 100% no-repeat;
+      }
+      /* Source text stays hidden while Mermaid loads; shown again if loading fails */
+      [data-mermaid='loading'] pre.mermaid {
+        visibility: hidden;
       }
 
       /* Core sample: proportional interface cap (::before) over implementation body (::after) */
@@ -376,6 +403,7 @@
       }
       figure ol > li:not(:last-child)::after {
         content: '↓';
+        content: '↓' / ''; /* decorative: screen readers skip it */
         float: right;
         color: var(--text-muted);
       }
@@ -491,36 +519,49 @@
       }
     </style>
     <script type="module">
-      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
-      const css = getComputedStyle(document.documentElement);
+      const root = document.documentElement;
+      root.dataset.mermaid = 'loading';
+      const css = getComputedStyle(root);
       const token = (name) => css.getPropertyValue(name).trim();
-      mermaid.initialize({
-        startOnLoad: false,
-        theme: 'base',
-        flowchart: { useMaxWidth: false },
-        sequence: { useMaxWidth: false, mirrorActors: false },
-        themeVariables: {
-          background: token('--surface-page'),
-          primaryColor: token('--surface-raised'),
-          primaryTextColor: token('--text'),
-          primaryBorderColor: token('--border-strong'),
-          lineColor: token('--text-muted'),
-          textColor: token('--text'),
-          noteBkgColor: token('--surface-sunken'),
-          noteTextColor: token('--text'),
-          noteBorderColor: token('--border'),
-          clusterBkg: token('--surface-sunken'),
-          clusterBorder: token('--border-strong'),
-          edgeLabelBackground: token('--surface-page'),
-          fontFamily: token('--font-body'),
-          fontSize: '13.5px',
-        },
-      });
-      // Mermaid's parser rejects var(); swap tokens in so diagrams follow the theme
-      for (const pre of document.querySelectorAll('pre.mermaid')) {
-        pre.textContent = pre.textContent.replace(/var\((--[\w-]+)\)/g, (_, name) => token(name));
+      try {
+        const { default: mermaid } =
+          await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs');
+        mermaid.initialize({
+          startOnLoad: false,
+          suppressErrorRendering: true,
+          theme: 'base',
+          flowchart: { useMaxWidth: false },
+          sequence: { useMaxWidth: false, mirrorActors: false },
+          themeVariables: {
+            background: token('--surface-page'),
+            primaryColor: token('--surface-raised'),
+            primaryTextColor: token('--text'),
+            primaryBorderColor: token('--border-strong'),
+            lineColor: token('--text-muted'),
+            textColor: token('--text'),
+            noteBkgColor: token('--surface-sunken'),
+            noteTextColor: token('--text'),
+            noteBorderColor: token('--border'),
+            clusterBkg: token('--surface-sunken'),
+            clusterBorder: token('--border-strong'),
+            edgeLabelBackground: token('--surface-page'),
+            fontFamily: token('--font-body'),
+            fontSize: '13.5px',
+          },
+        });
+        // Mermaid's parser rejects var(); swap tokens in so diagrams follow the theme
+        const sources = new Map();
+        for (const pre of document.querySelectorAll('pre.mermaid')) {
+          pre.textContent = pre.textContent.replace(/var\((--[\w-]+)\)/g, (_, name) => token(name));
+          sources.set(pre, pre.textContent);
+        }
+        // querySelector is required: any options object replaces run()'s default.
+        await mermaid.run({ querySelector: 'pre.mermaid', suppressErrors: true });
+        // Mermaid empties a diagram that fails to parse; put its source back instead
+        for (const [pre, text] of sources) if (!pre.querySelector('svg')) pre.textContent = text;
+      } finally {
+        delete root.dataset.mermaid;
       }
-      await mermaid.run();
     </script>
   </head>
   <body>
