@@ -4,15 +4,6 @@ Single self-contained HTML file (**shareable demo**) letting anyone drive state 
 
 One file, nothing to install → hand to non-developer (designer, PM, domain expert) to feel model themselves. So speak their language, not code's.
 
-## When this is the right shape
-
-- "I'm not sure if this state machine handles the edge case where X then Y."
-- "Does this data model actually let me represent the case where..."
-- "I want to feel out what the API should look like before writing it."
-- Anything where someone wants to **press buttons and watch state change**.
-
-If question is "what should this look like," wrong branch. Use [UI.md](UI.md).
-
 ## Process
 
 ### 1. State the question
@@ -56,12 +47,3 @@ Open file for user, give absolute path (see [SKILL](SKILL.md) rules). They click
 ### 5. Capture the answer
 
 Follow "When the question is answered" in [SKILL](SKILL.md). Logic-specific part: validated reducer / machine / function set lifts into real module; HTML shell does not.
-
-## Anti-patterns
-
-- **Don't add tests.** Prototype needing tests no longer prototype.
-- **Don't wire it to the real database.** In-memory state unless question specifically about persistence.
-- **Don't generalise.** No "what if we wanted to support X later." Prototype answers one question.
-- **Don't blur the logic and the page together.** If pure module references DOM, `document`, or button handlers, no longer liftable. Page = thin shell over pure module.
-- **Don't reach for a framework, bundler, or server.** One file recipient double-clicks; React app or dev server defeats "shareable".
-- **Don't ship the HTML shell into production.** Page optimised for hand click-through. Logic module behind it worth keeping.

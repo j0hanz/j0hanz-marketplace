@@ -2,22 +2,13 @@
 
 Generate **several radically different UI variations** on one route, switchable from floating bottom bar. User flips variants in browser, picks one (or steals bits from each), throws rest away.
 
-Question about logic/state, not looks? Wrong branch. Use [LOGIC.md](LOGIC.md).
-
-## When this is the right shape
-
-- "What should this page look like?"
-- "I want to see a few options for this dashboard before committing."
-- "Try a different layout for the settings screen."
-- Any time user would otherwise spend day picking between three vague mockups in head.
-
 ## Two sub-shapes: strongly prefer sub-shape A
 
 UI prototype much easier to judge when **butting up against rest of app**: real header, real sidebar, real data, real density. Throwaway route alone = vacuum: every variant looks fine in isolation. Default sub-shape A whenever plausible existing page can host variants. Sub-shape B only if prototype genuinely has no nearby home.
 
 ### Sub-shape A: adjustment to an existing page (preferred)
 
-Route exists. Variants render **on same route**, gated by `?variant=` URL search param. Existing data fetching, params, auth stay. Only rendering swaps. Default; pick unless specific reason not to.
+Route exists. Variants render **on same route**, gated by `?variant=` URL search param. Existing data fetching, params, auth stay. Only rendering swaps.
 
 Prototype for thing with no page yet but _would naturally live inside one_ (new dashboard section, new card on settings screen, new step in existing flow)? Still sub-shape A. Mount variants inside host page.
 
@@ -26,8 +17,6 @@ Prototype for thing with no page yet but _would naturally live inside one_ (new 
 Only when thing genuinely has no existing page to live inside (e.g. entirely new top-level surface, or flow not embeddable anywhere sensible).
 
 Create **throwaway route** following project's existing routing convention. No new top-level structure. Name obviously prototype (e.g. include `prototype` in path or filename). Same `?variant=` pattern.
-
-Before committing to B, sanity-check: really no existing page to embed in? Empty route hides design problems populated one exposes.
 
 Both sub-shapes: floating bottom bar identical.
 
@@ -51,6 +40,8 @@ Draft each variant. Hold each to:
 
 Variants must be **structurally different**: different layout, information hierarchy, primary affordance — not just colours. Three slightly-tweaked card grids not UI prototype, it's wallpaper. Two drafts too similar? Redo one with explicit "do not use a card grid" guidance.
 
+Variants may share small pieces (a `<Header>`); each owns its layout. Variant that needs to mutate points at a stub: question is look, not backend.
+
 ### 3. Wire them together
 
 Create single switcher component on route:
@@ -70,7 +61,7 @@ return (
 
 Sub-shape A (existing page): keep all existing data fetching above switcher; only rendered subtree changes per variant.
 
-Sub-shape B (new page): throwaway route under `/prototype/<name>` mounts same switcher.
+Sub-shape B (new page): throwaway route from sub-shape B mounts same switcher.
 
 ### 4. Build the floating switcher
 
@@ -101,10 +92,3 @@ Follow "When the question is answered" in [SKILL](SKILL.md). UI-specific part:
 - **Sub-shape B**: promote winning variant to real route; remove throwaway route and switcher.
 
 Leftover variant components and switcher rot fast, confuse next reader.
-
-## Anti-patterns
-
-- **Variants differing only in colour or copy.** Tweak, not prototype. Real variants disagree about structure.
-- **Sharing too much code between variants.** Shared `<Header>` fine; shared `<Layout>` defeats point. Each variant free to throw out layout.
-- **Wiring variants to real mutations.** Read-only prototypes fine. Variant needs mutate? Point at stub: question is "what should this look like", not "does the backend work".
-- **Promoting prototype directly to production.** Variant code written under prototype constraints (no tests, minimal error handling). Rewrite properly when folding in.

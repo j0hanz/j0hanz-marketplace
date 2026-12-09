@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
+description: Use when the user wants a throwaway prototype to sanity-check whether a state model or logic feels right, or to explore what a UI should look like.
 ---
 
 # Prototype
@@ -24,7 +24,7 @@ Not this skill:
 
 ## Rules that apply to both
 
-1. **Throwaway from day one, marked so.** Place prototype next to module or page it's for; put `prototype` in file or route name. UI routes: follow project routing convention; no new top-level structure.
+1. **Throwaway from day one, marked so.** Place prototype next to module or page it's for; put `prototype` in every new file's name. UI routes: follow project routing convention; no new top-level structure.
 2. **Trivial to run.** Logic demo = one HTML file: open it for user (`start <path>` on Windows, `open <path>` on macOS, `xdg-open <path>` on Linux) and give absolute path. UI prototype runs on project's existing dev command: give command and URLs with each `?variant=` key.
 3. **No persistence by default.** State in memory. If question is about persistence, use scratch DB or local file named `PROTOTYPE-wipe-me` or similar.
 4. **Skip polish.** No tests, no error handling beyond making it run, no abstractions. Point: learn fast.
