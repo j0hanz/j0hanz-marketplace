@@ -26,12 +26,11 @@ Third-party services (Stripe, Twilio, etc.) you don't control. Deepened module t
 
 ## Seam discipline
 
-- **One adapter = hypothetical seam. Two adapters = real one.** No port unless at least two adapters justified (typically production + test). Single-adapter seam just indirection.
-- **Internal seams vs external seams.** Deep module can have internal seams (private to implementation, used by own tests) plus external seam at interface. Don't expose internal seams through interface just because tests use them.
+Apply seam principles in [SKILL.md](SKILL.md): port only where two adapters justified (typically production + test). Keep internal seams private even when own tests use them.
 
 ## Testing strategy: replace, don't layer
 
 - Old unit tests on shallow modules become waste once tests at deepened module's interface exist; delete them.
-- Write new tests at deepened module's interface. **Interface is test surface**.
+- Write new tests at deepened module's interface.
 - Tests assert observable outcomes through interface, not internal state.
 - Tests should survive internal refactors — describe behaviour, not implementation. If test must change when implementation changes, it tests past interface.
